@@ -60,6 +60,7 @@ s.rpad             = require('./rpad');
 s.lrpad            = require('./lrpad');
 s.sprintf          = require('./sprintf');
 s.vsprintf         = require('./vsprintf');
+s.sformat          = require('./sformat');
 s.toNumber         = require('./toNumber');
 s.numberFormat     = require('./numberFormat');
 s.strRight         = require('./strRight');
