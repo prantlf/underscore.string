@@ -1056,25 +1056,23 @@ module.exports = function rtrim(str, characters) {
 // See http://jsfiddle.net/prantlf/L77L9/.
 // See http://jsperf.com/string-formatting-with-positioning-placeholders.
 
-var makeString = require('./helper/makeString');
-
 var pattern = /\{\{|\}\}|\{(\d+)\}/g;
 
 module.exports = function sformat() {
   var parameters = arguments;
   if (typeof parameters[0] !== 'string')
     throw new Error('The formatting pattern must be a string');
-  return makeString(parameters[0]).replace(pattern, function (match, group) {
+  return parameters[0].replace(pattern, function (match, group) {
     var value;
     if (match === '{{')
       return '{';
     if (match === '}}')
       return '}';
     value = parameters[parseInt(group, 10) + 1];
-    return value != undefined ? makeString(value) : '';
+    return value != undefined ? value.toString() : '';
   });
 };
-},{"./helper/makeString":20}],49:[function(require,module,exports){
+},{}],49:[function(require,module,exports){
 var trim = require('./trim');
 var dasherize = require('./dasherize');
 var cleanDiacritics = require('./cleanDiacritics');
